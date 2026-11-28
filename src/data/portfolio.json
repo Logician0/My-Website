@@ -220,15 +220,15 @@
       {
         "id": "ai-v1-desk",
         "showOn": "desktop",
-        "title": "What if The Sun turns Blue? (Destruction)",
-        "category": "AI World Generation",
-        "youtubeId": "s10neE9Q1KY",
+        "title": "Ecosys Diwali Amazon Short",
+        "category": "AI Commercial",
+        "youtubeId": "6b2dVBPYFFM",
         "videoUrl": "",
         "ratio": "16/9",
         "gridClass": "col-span-3 row-span-1",
         "w": "120%",
         "h": "120%",
-        "customThumb": "https://img.youtube.com/vi/s10neE9Q1KY/sddefault.jpg"
+        "customThumb": "https://img.youtube.com/vi/6b2dVBPYFFM/hqdefault.jpg"
       },
       {
         "id": "ai-v2-desk",
@@ -311,16 +311,16 @@
       {
         "id": "ai-v8-desk",
         "showOn": "desktop",
-        "title": "Krishna Janmashtami Anushka",
+        "title": "AI Ecosys Video",
         "category": "AI Reel",
-        "youtubeId": "GM1W-e-oQAM",
+        "youtubeId": "rnsWH6Ca6A8",
         "videoUrl": "",
         "isAi": true,
         "ratio": "9/16",
         "gridClass": "col-span-1 row-span-1",
         "w": "120%",
         "h": "120%",
-        "customThumb": "https://img.youtube.com/vi/GM1W-e-oQAM/maxresdefault.jpg"
+        "customThumb": "https://img.youtube.com/vi/rnsWH6Ca6A8/hqdefault.jpg"
       },
       {
         "id": "ai-v9-desk",
@@ -1080,6 +1080,42 @@
                 "aspect": "16/9",
                 "customThumb": "https://img.youtube.com/vi/MtN1YnoL46Q/hqdefault.jpg",
                 "title": "The Duck Song"
+              }
+            },
+            {
+              "id": "item-ai-ecosys-horizontal",
+              "title": "Ecosys Diwali Amazon Short",
+              "description": "Horizontal AI commercial created for the Ecosys Diwali Amazon campaign.",
+              "thumbnail": "https://img.youtube.com/vi/6b2dVBPYFFM/hqdefault.jpg",
+              "tags": [
+                "AI",
+                "Commercial",
+                "Horizontal"
+              ],
+              "metadata": {
+                "type": "video",
+                "youtubeId": "6b2dVBPYFFM",
+                "aspect": "16/9",
+                "customThumb": "https://img.youtube.com/vi/6b2dVBPYFFM/hqdefault.jpg",
+                "title": "Ecosys Diwali Amazon Short"
+              }
+            },
+            {
+              "id": "item-ai-ecosys-vertical",
+              "title": "AI Ecosys Video",
+              "description": "Vertical AI video optimized for short-form social platforms.",
+              "thumbnail": "https://img.youtube.com/vi/rnsWH6Ca6A8/hqdefault.jpg",
+              "tags": [
+                "AI",
+                "Shorts",
+                "Vertical"
+              ],
+              "metadata": {
+                "type": "video",
+                "youtubeId": "rnsWH6Ca6A8",
+                "aspect": "9/16",
+                "customThumb": "https://img.youtube.com/vi/rnsWH6Ca6A8/hqdefault.jpg",
+                "title": "AI Ecosys Video"
               }
             },
             {
