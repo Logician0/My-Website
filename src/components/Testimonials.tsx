@@ -160,7 +160,7 @@ export function Testimonials() {
             
             <motion.button
               onClick={() => paginate(-1)}
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-transparent bg-white/[0.03] flex items-center justify-center text-white/60 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-transparent bg-white/[0.03] flex items-center justify-center text-white/60 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -189,7 +189,7 @@ export function Testimonials() {
 
             <motion.button
               onClick={() => paginate(1)}
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-transparent bg-white/[0.03] flex items-center justify-center text-white/60 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-transparent bg-white/[0.03] flex items-center justify-center text-white/60 hover:bg-white/[0.08] hover:text-white transition-all backdrop-blur-md"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

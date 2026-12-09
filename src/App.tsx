@@ -91,6 +91,9 @@ export function App() {
         </div>
 
         <Footer />
+
+        {/* Mobile: room for the fixed bottom tab bar so it never covers the footer */}
+        <div className="md:hidden h-[calc(84px+env(safe-area-inset-bottom))]" aria-hidden="true" />
         
       </div>
     </BrowserRouter>

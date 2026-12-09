@@ -738,3 +738,24 @@ select {
   mix-blend-mode: screen;
   pointer-events: none;
 }
+
+/* ============================================
+   Mobile readability layer
+   The design uses many 8–11px labels that read fine on a desktop monitor
+   but are too small on a phone. Below the md breakpoint, lift them to
+   comfortable sizes. (Unlayered CSS wins over Tailwind's utilities layer;
+   md: variants are separate classes, so desktop is untouched.)
+   ============================================ */
+@media (max-width: 767px) {
+  .text-\[8px\]  { font-size: 10px; }
+  .text-\[9px\]  { font-size: 11px; }
+  .text-\[10px\] { font-size: 12px; }
+  .text-\[11px\] { font-size: 13px; }
+  .text-xs        { font-size: 13px; line-height: 1.5; }
+
+  /* Tap highlight that matches the dark theme instead of the default grey box */
+  a, button { -webkit-tap-highlight-color: rgba(34, 211, 238, 0.12); }
+
+  /* Anchor jumps land below nothing and above the bottom tab bar */
+  section[id] { scroll-margin-top: 16px; }
+}

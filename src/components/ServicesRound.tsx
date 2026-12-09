@@ -187,7 +187,7 @@ function MobileVideoSwipeRow({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex gap-3 overflow-x-auto no-scrollbar px-1"
+        className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 scroll-px-4"
         style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" } as React.CSSProperties}
       >
         {videos.map((video) => (
@@ -214,13 +214,13 @@ function MobileVideoSwipeRow({
                 <p className="text-cyan-400 text-[8px] font-bold uppercase tracking-widest mb-0.5">
                   {video.category}
                 </p>
-                <h3 className="text-white text-[11px] font-bold leading-tight line-clamp-1">
+                <h3 className="text-white text-sm font-bold leading-snug line-clamp-1">
                   {video.title}
                 </h3>
               </div>
               <div className="absolute top-2 right-2 z-10">
-                <div className="w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center">
-                  <Play className="w-3 h-3 text-white ml-0.5" fill="currentColor" />
+                <div className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                  <Play className="w-4 h-4 text-white ml-0.5" fill="currentColor" />
                 </div>
               </div>
             </motion.div>
@@ -406,14 +406,14 @@ export function ServicesRound() {
                   <MobileVideoSwipeRow
                     videos={mobileHorizontalVideos}
                     label="Cinematic Edits"
-                    cardWidth="82vw"
+                    cardWidth="86vw"
                     aspectClass="aspect-video"
                     onPlay={openVideo}
                   />
                   <MobileVideoSwipeRow
                     videos={mobileVerticalVideos}
                     label="Reels & Shorts"
-                    cardWidth="38vw"
+                    cardWidth="44vw"
                     aspectClass="aspect-[9/16]"
                     onPlay={openVideo}
                   />
@@ -443,14 +443,14 @@ export function ServicesRound() {
                   <MobileVideoSwipeRow
                     videos={mobileHorizontalAiVideos}
                     label="AI Cinematic & Shorts"
-                    cardWidth="82vw"
+                    cardWidth="86vw"
                     aspectClass="aspect-video"
                     onPlay={openVideo}
                   />
                   <MobileVideoSwipeRow
                     videos={mobileVerticalAiVideos}
                     label="AI Avatars & Reels"
-                    cardWidth="38vw"
+                    cardWidth="44vw"
                     aspectClass="aspect-[9/16]"
                     onPlay={openVideo}
                   />

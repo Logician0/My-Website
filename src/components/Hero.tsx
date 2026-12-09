@@ -101,7 +101,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        className="md:hidden absolute bottom-[18vh] z-40 flex flex-col items-center w-full px-5 space-y-1"
+        className="md:hidden absolute bottom-[calc(168px+env(safe-area-inset-bottom))] z-40 flex flex-col items-center w-full px-5 space-y-1"
       >
         <h2 className="text-white text-2xl font-semibold tracking-wide">{config.personal.name}</h2>
         <p className="text-white/60 text-xs font-light tracking-[0.15em] uppercase text-center">
@@ -114,15 +114,15 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute bottom-0 md:bottom-12 z-40 flex flex-col items-center w-full px-5 pt-6 pb-6 md:pt-0 md:pb-0 gap-4 md:gap-6"
+        className="absolute bottom-[calc(96px+env(safe-area-inset-bottom))] md:bottom-12 z-40 flex flex-col items-center w-full px-6 gap-4 md:gap-6"
       >
         
-        <div className="flex items-center justify-center w-[80%] max-w-[240px] md:w-full md:max-w-sm gap-2 md:gap-4 mt-1">
+        <div className="flex items-center justify-center w-full max-w-[320px] md:max-w-sm gap-3 md:gap-4 mt-1">
           {/* BUTTON: View Work */}
           <a 
             href="#portfolio" 
             onClick={(e) => scrollToSection(e, '#portfolio')}
-            className="relative overflow-hidden flex-1 text-center px-2 py-2 md:px-4 md:py-3.5 rounded-full bg-cyan-500/10 backdrop-blur-sm border border-cyan-500/20 text-white text-[11px] md:text-sm font-bold tracking-wide transition-all hover:bg-cyan-500/20 active:scale-95 shadow-sm"
+            className="relative overflow-hidden flex-1 text-center px-4 py-3 md:py-3.5 rounded-full bg-cyan-500/15 backdrop-blur-sm border border-cyan-400/30 text-white text-sm font-bold tracking-wide transition-all hover:bg-cyan-500/20 active:scale-95 shadow-sm"
           >
             <span className="relative z-10 text-cyan-50">View Work</span>
           </a>
@@ -131,7 +131,7 @@ export function Hero() {
           <a 
             href="#contact" 
             onClick={(e) => scrollToSection(e, '#contact')}
-            className="relative overflow-hidden flex-1 text-center px-2 py-2 md:px-4 md:py-3.5 rounded-full bg-white/[0.03] backdrop-blur-sm border border-white/10 text-white text-[11px] md:text-sm font-bold tracking-wide transition-all hover:bg-white/[0.06] hover:border-white/20 active:scale-95 shadow-sm"
+            className="relative overflow-hidden flex-1 text-center px-4 py-3 md:py-3.5 rounded-full bg-white/[0.06] backdrop-blur-sm border border-white/15 text-white text-sm font-bold tracking-wide transition-all hover:bg-white/[0.06] hover:border-white/20 active:scale-95 shadow-sm"
           >
             <span className="relative z-10">Contact</span>
           </a>
@@ -140,7 +140,7 @@ export function Hero() {
         <motion.div 
           animate={{ y: [0, 5, 0] }}
           transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-1.5 mt-2 text-white/50"
+          className="hidden md:flex flex-col items-center gap-1.5 mt-2 text-white/50"
         >
           <ChevronDown size={18} strokeWidth={1.5} />
           <span className="text-[10px] uppercase tracking-[0.3em] font-medium hidden md:block">Scroll Down</span>

@@ -105,7 +105,7 @@ export function SocialOrbit() {
   const iconPositions = useMemo(() => getIconPositions(radius), [radius]);
 
   return (
-    <section id="about" className="pt-24 pb-12 sm:pt-20 sm:pb-16 md:py-16 relative overflow-hidden font-sans" aria-label="About Logician Creatives">
+    <section id="about" className="pt-16 pb-12 sm:pt-20 sm:pb-16 md:py-16 relative overflow-hidden font-sans" aria-label="About Logician Creatives">
       {/* Cinematic Background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.08)_0%,transparent_60%)] pointer-events-none z-0" />
 
