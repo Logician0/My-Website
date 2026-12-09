@@ -101,7 +101,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        className="md:hidden absolute bottom-[calc(168px+env(safe-area-inset-bottom))] z-40 flex flex-col items-center w-full px-5 space-y-1"
+        className="md:hidden absolute bottom-[calc(104px+env(safe-area-inset-bottom))] z-40 flex flex-col items-center w-full px-5 space-y-1"
       >
         <h2 className="text-white text-2xl font-semibold tracking-wide">{config.personal.name}</h2>
         <p className="text-white/60 text-xs font-light tracking-[0.15em] uppercase text-center">
@@ -114,7 +114,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute bottom-[calc(96px+env(safe-area-inset-bottom))] md:bottom-12 z-40 flex flex-col items-center w-full px-6 gap-4 md:gap-6"
+        className="absolute bottom-[calc(30px+env(safe-area-inset-bottom))] md:bottom-12 z-40 flex flex-col items-center w-full px-6 gap-4 md:gap-6"
       >
         
         <div className="flex items-center justify-center w-full max-w-[320px] md:max-w-sm gap-3 md:gap-4 mt-1">

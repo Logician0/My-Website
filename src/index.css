@@ -755,7 +755,4 @@ select {
 
   /* Tap highlight that matches the dark theme instead of the default grey box */
   a, button { -webkit-tap-highlight-color: rgba(34, 211, 238, 0.12); }
-
-  /* Anchor jumps land below nothing and above the bottom tab bar */
-  section[id] { scroll-margin-top: 16px; }
 }
