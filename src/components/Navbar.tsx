@@ -44,8 +44,7 @@ export function Navbar() {
 
     const element = document.querySelector(selector);
     if (element) {
-      // Clear the fixed top bar (a little shorter on phones)
-      const offset = window.innerWidth < 768 ? 88 : 100;
+      const offset = 100;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - offset;
 
@@ -139,7 +138,7 @@ export function Navbar() {
           const mobileTracking = calculateTracking(mobileNavItems);
 
           // Set active text color from the nav that is actually on screen,
-          // so the lit label always matches the pill (mobile has no Testimonials tab)
+          // so the lit label always matches the bubble (mobile has no Testimonials tab)
           const isMobileNav = window.innerWidth < 768;
           const currentHref = "#" + (isMobileNav ? mobileTracking : desktopTracking).activeSectionId;
           if (activeItem !== currentHref) {
@@ -190,10 +189,7 @@ export function Navbar() {
           };
 
           updatePill(desktopPillRef, desktopButtons, desktopTracking);
-          // Phones: snap the pill to one tab (it slides via CSS transition) instead of
-          // stretching across two tabs, which reads as two items being selected
-          const mobileActiveIdx = Math.max(0, mobileNavItems.findIndex(i => i.id === mobileTracking.activeSectionId));
-          updatePill(mobilePillRef, mobileButtons, { currentIndex: mobileActiveIdx, progress: 0 });
+          updatePill(mobilePillRef, mobileButtons, mobileTracking);
           
           ticking = false;
         });
@@ -238,7 +234,7 @@ export function Navbar() {
           pillRef.current.style.width = `${btn.offsetWidth}px`;
           pillRef.current.style.height = `${btn.offsetHeight}px`;
           setTimeout(() => {
-            if (pillRef.current) pillRef.current.style.transition = '';
+            if (pillRef.current) pillRef.current.style.transition = 'none';
           }, 600);
         }
       }
@@ -276,7 +272,7 @@ export function Navbar() {
         scrollTimer.current = setTimeout(() => setIsNavVisible(false), 2000);
       }}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-[opacity,transform,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none max-md:!pt-[calc(env(safe-area-inset-top)+10px)]",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out pointer-events-none",
         isScrolled || isServicePage
           ? "py-3 sm:py-4"
           : "py-4 sm:py-6",
@@ -334,16 +330,13 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* --- CENTER: GLASS TAB PILL (MOBILE) --- */}
-        <div className="flex md:hidden absolute left-1/2 -translate-x-1/2 top-0 z-50 w-[94vw] max-w-md pointer-events-auto">
-          <div
-            ref={mobileNavRef}
-            className="relative flex items-stretch justify-between w-full max-w-md mx-auto p-1.5 rounded-[1.4rem] bg-[#0b0b0d]/80 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] saturate-150 "
-          >
+        {/* --- CENTER: APPLE GLASS SHORTCUT PILL (MOBILE) --- */}
+        <div className="flex md:hidden absolute left-1/2 -translate-x-1/2 top-0 z-50 w-[96vw] sm:w-[85vw] pointer-events-auto">
+          <div ref={mobileNavRef} className="relative flex items-center justify-between w-full px-1 py-1 rounded-[2rem] bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_0_rgba(0,0,0,0.4)] saturate-150">
             {/* CONTINUOUS HIGHLIGHT PILL */}
             <div
               ref={mobilePillRef}
-              className="absolute top-0 left-0 bg-white/10 border border-white/15 rounded-2xl pointer-events-none will-change-[transform,width] z-0 transition-[transform,width] duration-300 ease-out"
+              className="absolute top-0 left-0 bg-white/10 border border-white/20 rounded-full shadow-lg pointer-events-none will-change-[transform,width] z-0"
             />
             {navItems.filter(item => item.id !== 'testimonials').map((item) => {
               const isActive = activeItem === item.href;
@@ -353,14 +346,15 @@ export function Navbar() {
                   key={`mobile-${item.label}`}
                   onClick={(e) => handleNavClick(e, item.href)}
                   className={cn(
-                    "relative z-10 flex-1 flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-2xl transition-colors duration-300",
-                    isActive ? "text-white" : "text-white/55 active:text-white"
+                    "relative flex flex-col items-center justify-center px-1.5 sm:px-2 py-1 rounded-full transition-colors duration-300 z-10 flex-1",
+                    isActive ? "text-white" : "text-white/50 hover:text-white"
                   )}
                   aria-label={item.label}
-                  aria-current={isActive ? "true" : undefined}
                 >
-                  <Icon size={20} strokeWidth={isActive ? 2.4 : 2} className={isActive ? "text-cyan-300" : ""} />
-                  <span className="text-[11px] leading-none font-semibold tracking-wide">{item.label}</span>
+                  <span className="relative flex flex-col items-center justify-center gap-[1px]">
+                    <Icon size={14} strokeWidth={2.5} />
+                    <span className="text-[8px] font-medium tracking-wide">{item.label}</span>
+                  </span>
                 </button>
               );
             })}

@@ -747,11 +747,11 @@ select {
    md: variants are separate classes, so desktop is untouched.)
    ============================================ */
 @media (max-width: 767px) {
-  .text-\[8px\]  { font-size: 10px; }
-  .text-\[9px\]  { font-size: 11px; }
-  .text-\[10px\] { font-size: 12px; }
-  .text-\[11px\] { font-size: 13px; }
-  .text-xs        { font-size: 13px; line-height: 1.5; }
+  :is(main, footer) .text-\[8px\]  { font-size: 10px; }
+  :is(main, footer) .text-\[9px\]  { font-size: 11px; }
+  :is(main, footer) .text-\[10px\] { font-size: 12px; }
+  :is(main, footer) .text-\[11px\] { font-size: 13px; }
+  :is(main, footer) .text-xs { font-size: 13px; line-height: 1.5; }
 
   /* Tap highlight that matches the dark theme instead of the default grey box */
   a, button { -webkit-tap-highlight-color: rgba(34, 211, 238, 0.12); }
