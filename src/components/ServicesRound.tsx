@@ -495,8 +495,10 @@ export function ServicesRound() {
               <motion.div 
                 layoutId={`video-wrapper-${activeVideo.id}`}
                 transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                className={`relative w-full ${
-                  activeVideo.ratio === "16/9" ? "max-w-4xl aspect-video" : "max-w-[85vw] sm:max-w-sm aspect-[9/16]"
+                className={`relative ${
+                  activeVideo.ratio === "16/9"
+                    ? "w-full max-w-4xl aspect-video"
+                    : "w-[min(85vw,calc(85dvh*9/16))] sm:max-w-sm aspect-[9/16]"
                 } bg-zinc-900 rounded-2xl overflow-hidden border border-white/10`}
                 onClick={(e) => e.stopPropagation()}
               >

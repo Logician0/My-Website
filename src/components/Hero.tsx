@@ -55,7 +55,7 @@ export function Hero() {
         initial={{ y: "30vh" }}
         animate={{ y: 0 }}
         transition={{ duration: 1.5, delay: 0.1, ease: [0.25, 1, 0.5, 1] }}
-        className="absolute bottom-[28vh] md:bottom-[5vh] z-20 w-full h-[90vh] md:h-[90vh] max-w-3xl mx-auto flex justify-center pointer-events-none"
+        className="absolute bottom-[28svh] md:bottom-[5vh] z-20 w-full h-[90svh] md:h-[90vh] max-w-3xl mx-auto flex justify-center pointer-events-none"
       >
         {/* INNER WRAPPER: Handles your exact scale and position separately to fix lag without moving the image */}
         <div className="w-full h-full flex justify-center origin-bottom scale-[1.45] md:scale-[1.35] -translate-x-8 md:translate-x-0 transform-gpu will-change-transform">
@@ -68,10 +68,10 @@ export function Hero() {
       </motion.div>
 
       {/* --- STATIC BLACK STRIP BELOW FADE --- */}
-      <div className="absolute bottom-0 z-30 w-full h-[12vh] md:h-[4vh] bg-[#030303] pointer-events-none" />
+      <div className="absolute bottom-0 z-30 w-full h-[12svh] md:h-[4vh] bg-[#030303] pointer-events-none" />
 
       {/* --- BLACK FADE TO HIDE EDGES --- */}
-      <div className="absolute bottom-[12vh] md:bottom-[4vh] z-30 w-full h-[30vh] md:h-[40vh] bg-gradient-to-t from-[#030303] via-[#030303]/95 md:via-[#030303]/40 to-transparent md:to-[#030303]/0 pointer-events-none" />
+      <div className="absolute bottom-[12svh] md:bottom-[4vh] z-30 w-full h-[30svh] md:h-[40vh] bg-gradient-to-t from-[#030303] via-[#030303]/95 md:via-[#030303]/40 to-transparent md:to-[#030303]/0 pointer-events-none" />
 
       {/* --- FLOATING LABELS (DESKTOP ONLY) --- */}
       <div className="hidden md:block absolute top-[45%] left-[2%] lg:left-[5%] z-40 -translate-y-1/2">

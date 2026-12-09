@@ -137,8 +137,10 @@ export function Navbar() {
           const desktopTracking = calculateTracking(desktopNavItems);
           const mobileTracking = calculateTracking(mobileNavItems);
 
-          // Set active text color via React State using Desktop as the source of truth
-          const currentHref = "#" + desktopTracking.activeSectionId;
+          // Set active text color from the nav that is actually on screen,
+          // so the lit label always matches the pill (mobile has no Testimonials tab)
+          const isMobileNav = window.innerWidth < 768;
+          const currentHref = "#" + (isMobileNav ? mobileTracking : desktopTracking).activeSectionId;
           if (activeItem !== currentHref) {
             setActiveItem(currentHref);
           }
@@ -220,10 +222,11 @@ export function Navbar() {
     setIsNavVisible(true);
     isClickScrolling.current = true;
 
-    // Force pill to target immediately
-    const index = navItems.findIndex(i => i.href === href);
-    const forcePill = (navRef: React.RefObject<HTMLDivElement | null>, pillRef: React.RefObject<HTMLDivElement | null>) => {
-      if (navRef.current && pillRef.current) {
+    // Force pill to target immediately (each nav has its own button list:
+    // the mobile one skips Testimonials, so the index must be looked up per nav)
+    const forcePill = (navRef: React.RefObject<HTMLDivElement | null>, pillRef: React.RefObject<HTMLDivElement | null>, items: typeof navItems) => {
+      const index = items.findIndex(i => i.href === href);
+      if (index >= 0 && navRef.current && pillRef.current) {
         const btn = navRef.current.querySelectorAll('button')[index];
         if (btn) {
           pillRef.current.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
@@ -236,8 +239,8 @@ export function Navbar() {
         }
       }
     };
-    forcePill(desktopNavRef, desktopPillRef);
-    forcePill(mobileNavRef, mobilePillRef);
+    forcePill(desktopNavRef, desktopPillRef, navItems);
+    forcePill(mobileNavRef, mobilePillRef, navItems.filter(item => item.id !== 'testimonials'));
 
     if (isServicePage) {
       navigate("/" + href);

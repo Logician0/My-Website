@@ -34,15 +34,8 @@
         overscroll-behavior-y: none;
       }
 
-      /* Only apply content-visibility to main page sections, NOT the navbar header */
-      main > section {
-        content-visibility: auto;
-        contain-intrinsic-size: 1px 500px;
-      }
-
-      img {
-        content-visibility: auto;
-      }
+      /* No content-visibility here: its 500px placeholder heights made the page
+         jump while scrolling on phones and sent nav taps to the wrong section. */
     </style>
   </head>
   <body style="background-color: #000000; margin: 0;">

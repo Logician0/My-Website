@@ -222,12 +222,32 @@ export function Process() {
         </motion.div>
 
         {/* Layout: Diagram Left, Text Right */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 xl:gap-24">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-12 lg:gap-8 xl:gap-24">
           
           {/* Left Column: Animation */}
-          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end items-center h-[300px] sm:h-[400px]">
+          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end items-center h-[270px] sm:h-[400px]">
             <ProcessLoop onStepChange={(step) => setActiveStepId(step || 1)} />
           </div>
+
+          {/* Mobile/Tablet: description of the step that is currently lit */}
+          {(() => {
+            const step = steps.find(s => s.id === activeStepId) ?? steps[0];
+            return (
+              <div className="lg:hidden w-full max-w-md mx-auto -mt-4 sm:mt-0 min-h-[92px]">
+                <div className="flex gap-3.5 p-4 rounded-xl border bg-cyan-900/20 border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+                  <div className="mt-0.5 flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center border bg-cyan-500/20 border-cyan-400 text-cyan-400">
+                    <step.Icon size={13} />
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-widest mb-1 text-white">
+                      0{step.id}. {step.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-white/75">{step.desc}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Right Column: Static List of Descriptions */}
           <div className="hidden lg:flex w-full lg:w-1/2 flex-col gap-2.5 max-w-lg mx-auto lg:mx-0">
@@ -292,7 +312,7 @@ export function Process() {
             <div className="md:hidden flex flex-col gap-8">
               {/* Row 1: Left to Right */}
               <div className="flex whitespace-nowrap items-center gap-4 px-4 w-max marquee" style={{ willChange: "transform", animationDirection: "reverse" }}>
-                {[...aiToolsRow1, ...aiToolsRow1, ...aiToolsRow1, ...aiToolsRow1].map((tool, index) => (
+                {[...aiToolsRow1, ...aiToolsRow1, ...aiToolsRow1].map((tool, index) => (
                   <div key={`${tool.name}-r1-${index}`} className="flex flex-col items-center justify-center gap-3 w-[80px] transition-transform duration-300">
                     <img src={tool.logo} alt={tool.name} className="w-12 h-12 object-cover rounded-2xl shadow-inner border border-white/10" />
                     <span className="text-[9px] font-bold text-white/90 uppercase tracking-widest text-center leading-tight px-1 line-clamp-2">{tool.name}</span>
@@ -302,7 +322,7 @@ export function Process() {
               
               {/* Row 2: Right to Left */}
               <div className="flex whitespace-nowrap items-center gap-4 px-4 w-max marquee" style={{ willChange: "transform" }}>
-                {[...aiToolsRow2, ...aiToolsRow2, ...aiToolsRow2, ...aiToolsRow2].map((tool, index) => (
+                {[...aiToolsRow2, ...aiToolsRow2, ...aiToolsRow2].map((tool, index) => (
                   <div key={`${tool.name}-r2-${index}`} className="flex flex-col items-center justify-center gap-3 w-[80px] transition-transform duration-300">
                     <img src={tool.logo} alt={tool.name} className="w-12 h-12 object-cover rounded-2xl shadow-inner border border-white/10" />
                     <span className="text-[9px] font-bold text-white/90 uppercase tracking-widest text-center leading-tight px-1 line-clamp-2">{tool.name}</span>
