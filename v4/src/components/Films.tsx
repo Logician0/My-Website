@@ -10,6 +10,9 @@ export const ourFilms = [
   { id: 'click-to-customer', name: 'From click to customer', text: 'We test a few ads and keep the winner. People tap, ask and buy.', alt: 'Marbles roll past three burger ads. The best ad stays, the marbles tap an order button, pass a question and its answer, and roll into a shop.' },
 ];
 
+/** Films that play from YouTube when someone opens them. The others play from this site. */
+export const onYouTube: Record<string, string> = {};
+
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** One film that loads when it is near and plays only while it is on screen. */

@@ -1,4 +1,4 @@
-import { density, governor, wake } from './smooth';
+import { density, fast, governor, wake } from './smooth';
 /** One endless shot over a sea. Five films stand in the water, the camera flies between them and a day goes by.
  *  Everything is traced in a single shader, so the water reflects the films, the letters and the sky for real. */
 
@@ -198,6 +198,7 @@ export function createSea(canvas: HTMLCanvasElement, films: string[], closing: s
     ratio = c.width / c.height; put(letters, c);
   };
 
+  const FULL = (id: string) => `/film/${id}${!fast() ? '-small' : W * devicePixelRatio > 2200 ? '-sea2k' : '-sea'}.mp4`;
   const step = phone ? 8.2 : 12.3, RING = 66;
   const sw = phone ? 7.7 : 12.8, sh = phone ? 12.8 : 7.2, base = 0.75;
   const ring = (deg: number, r: number) => [Math.sin(deg * rad) * r, -Math.cos(deg * rad) * r];
@@ -301,7 +302,9 @@ export function createSea(canvas: HTMLCanvasElement, films: string[], closing: s
     // The film in front plays in full
     if (want >= 0 && near > 0.35 && !phone) {
       const f = all[want];
-      if (!f.full) f.full = clip(`/film/${f.id}${W * devicePixelRatio > 1500 ? '-sea' : '-small'}.mp4`, true);
+      if (!f.full) f.full = clip(FULL(f.id), true);
+      // Have the next film waiting, so it is sharp the moment the camera arrives
+      const next = all[want + 1]; if (next && !next.full && f.full.readyState > 3) next.full = clip(FULL(next.id), true);
       if (bigFor !== want && full < 0.01) { bigFor = want; f.full.currentTime = 0; act = want; }
       wake(f.full, on && !still && bigFor === want);
       const go = bigFor === want && f.full.readyState > 2 && f.full.currentTime > 0.05;

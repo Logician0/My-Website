@@ -223,6 +223,30 @@
   .footer a:hover { text-decoration: underline; }
   .footer-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; color: rgb(255 255 255 / 0.75); font-size: 0.94rem; }
 
+  /* Loading screen: same wall as the room behind it, so leaving has no seam */
+  .opening { --w: min(11vw, 21svh); --g: 1.1vw; --hop: 0.42s; position: fixed; z-index: 30; inset: 0; display: grid; align-content: center; justify-items: center; gap: 5svh; background: #9ec9f5; color: var(--ink); animation: opening-late 0.5s 14s forwards; }
+  .opening-row { position: relative; display: flex; gap: var(--g); padding-top: 22svh; margin-top: -14svh; overflow: hidden; }
+  .opening-slot { animation: opening-dip calc(var(--hop) * 8) calc(var(--hop) * var(--i)) infinite; }
+  .opening-card { display: block; width: var(--w); aspect-ratio: 3 / 5; border-radius: 7px; overflow: hidden; background: #83b4e4; animation: opening-dip calc(var(--hop) * 8) calc(var(--hop) * (8 - var(--i))) infinite; }
+  .opening-slot:is(:nth-child(1), :nth-child(5)) .opening-card { animation: none; }
+  .opening-card img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(calc(100% - var(--p, 0) * 100%) 0 0); transition: clip-path 0.45s var(--ease); }
+  .opening-run { position: absolute; left: calc(var(--w) / 2); top: 22svh; animation: opening-run calc(var(--hop) * 4) linear infinite alternate; }
+  .opening-bead { --d: clamp(22px, 2.6vw, 44px); display: block; width: var(--d); height: var(--d); margin: calc(var(--d) * -1) 0 0 calc(var(--d) / -2); border-radius: 50%; background: #ff6a13; transform-origin: 50% 100%; animation: opening-hop calc(var(--hop) / 2) cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate; }
+  .opening-name { font-weight: 660; font-stretch: 122%; font-size: clamp(1.7rem, 3.6vw, 4rem); line-height: 1.2; letter-spacing: -0.05em; white-space: nowrap; }
+  @keyframes opening-run { to { transform: translateX(calc((var(--w) + var(--g)) * 4)); } }
+  @keyframes opening-hop { from { transform: scale(1.18, 0.8); } 22% { transform: translateY(-5svh) scale(0.94, 1.07); } to { transform: translateY(-15svh); } }
+  @keyframes opening-dip { 0% { transform: none; } 2.5% { transform: translateY(9px); } 9% { transform: translateY(-2px); } 13%, 100% { transform: none; } }
+  @keyframes opening-late { to { opacity: 0; visibility: hidden; } }
+  .opening.is-leaving { background: transparent; transition: background 0.3s 0.5s; pointer-events: none; }
+  .is-leaving .opening-slot { animation: none; translate: 0 130%; transition: translate 0.34s cubic-bezier(0.6, 0, 0.9, 0.4) calc(var(--i) * 25ms); }
+  .is-leaving .opening-run { opacity: 0; transition: opacity 0.15s; }
+  .is-leaving .opening-name { transition: transform 0.56s cubic-bezier(0.7, 0, 0.15, 1) 0.32s; }
+  .is-opening .header > * { opacity: 0; }
+  .header > * { transition: opacity 0.25s; }
+  .is-opening .header > .brand { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .opening { display: none; } }
+  @media (max-width: 700px) { .opening { --w: 15.5vw; --g: 2vw; } .opening-name { font-size: 8vw; } }
+
   /* Players */
   .filmbox, .theatre { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #050d18; color: #fff; }
   .filmbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: open 0.45s var(--ease); }
@@ -231,7 +255,7 @@
   .filmbox-bar strong { font-weight: 600; font-stretch: 120%; font-size: 1.25rem; letter-spacing: -0.04em; }
   .filmbox-bar button { padding: 12px 0 12px 20px; font-weight: 600; }
   .filmbox-bar button:hover { text-decoration: underline; }
-  .filmbox video { width: 100%; height: 100%; object-fit: contain; padding-bottom: 16px; }
+  .filmbox video, .filmbox iframe { width: 100%; height: 100%; border: 0; object-fit: contain; padding-bottom: 16px; }
   .theatre[open] { display: grid; place-items: center; }
   .theatre::backdrop { background: none; }
   .theatre-body { --w: min(100vw, calc((100dvh - 92px) * 16 / 9)); width: var(--w); }

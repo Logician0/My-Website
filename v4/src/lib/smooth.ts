@@ -31,6 +31,12 @@ export function wake(v: HTMLVideoElement, yes: boolean) {
   v.play().catch(() => refused.set(v, performance.now() + 2000));
 }
 
+/** Whether the connection can carry the sharp films. Browsers that do not say are taken as fast. */
+export function fast() {
+  const net = (navigator as { connection?: { downlink?: number; saveData?: boolean; effectiveType?: string } }).connection;
+  return !net || !(net.saveData || (net.downlink ?? 8) < 4 || (net.effectiveType && net.effectiveType !== '4g'));
+}
+
 /** The version of a film to open with sound: full quality only where the screen shows it and the connection keeps up. */
 export function filmSize() {
   const net = (navigator as { connection?: { downlink?: number; saveData?: boolean; effectiveType?: string } }).connection;

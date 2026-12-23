@@ -1,10 +1,14 @@
 /** The opening: a bright curved room with our five films standing in it. As you scroll, each film widens and glides onto its
  *  screen out at sea, and the room opens from the horizon. Everything is measured in CSS pixels at the middle of the wall. */
 import type { Sea } from './sea';
-import { density, governor, wake } from './smooth';
+import { density, fast, governor, wake } from './smooth';
 
 /** What the room and the sea need to know about each other. */
 export const stage: { sea: Sea | null; covered: boolean; paused: boolean } = { sea: null, covered: false, paused: false };
+
+/** The loading screen reads how much of each film has arrived, then says when the films may rise. */
+let begin: (() => void) | null = null, free = false;
+export const opening = { parts: (): number[] => [], start: () => { free = true; begin?.(); } };
 
 export interface Room { to(p: number): void; point(x: number): void; hit(x: number, y: number): number; hover(i: number): void; run(on: boolean): void; dispose(): void }
 
@@ -69,9 +73,11 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
   };
   const put = (t: WebGLTexture, src: TexImageSource) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); };
   let dead = false, ready = 0, begun = 0;
+  const rise = () => { if (free && !begun && ready === films.length && !dead) { begun = performance.now(); onReady(); } };
+  begin = rise;
   const all = films.map((id, i) => {
     const o = { id, i, ta: texture(), tb: texture(), own: null as HTMLVideoElement | null, seenA: -1, seenB: -1, s: 0, w: 1, h: 1, big: 0, lift: 0, go: 0 };
-    const im = new Image(), done = () => { if (++ready === films.length && !dead) { begun = performance.now(); onReady(); } };
+    const im = new Image(), done = () => { ready++; rise(); };
     im.onload = () => { if (!dead && o.seenA < 0) put(o.ta, im); done(); };
     im.onerror = done;
     im.src = `/film/${id}-tall.webp`;
@@ -82,9 +88,15 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
   /** On upright screens the sea shows the same films, so the room borrows its players instead of running five more. */
   const film = (f: (typeof all)[number]) => {
     if (upright()) return stage.sea!.clip(f.i);
-    if (!f.own) { const v = f.own = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = `/film/${f.id}-${phone ? 'phone' : 'tall'}.mp4`; }
+    if (!f.own) { const v = f.own = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = `/film/${f.id}-${phone ? 'phone' : fast() ? 'tall' : 'tall-lite'}.mp4`; }
     return f.own;
   };
+
+  // A film counts as arrived once it can play without stopping, or its first two seconds are here
+  opening.parts = () => all.map((f) => {
+    const v = film(f), have = v.buffered.length ? v.buffered.end(v.buffered.length - 1) / Math.min(2, v.duration || 2) : 0;
+    return v.readyState > 3 || v.error ? 1 : Math.min(v.readyState > 2 ? 1 : 0.9, Math.max(have, v.readyState * 0.15));
+  });
 
   const pace = governor(0.6, () => size());
   let W = 1, H = 1, on = false, raf = 0, last = 0, target = 0, p = 0, mx = 0, ex = 0, hot = -1;
@@ -140,7 +152,7 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
     if (stage.paused) { playAll(false); return; }
     p += (target - p) * (1 - Math.exp(-dt * 9)); if (Math.abs(target - p) < 1e-4) p = target;
     ex += (mx - ex) * (1 - Math.exp(-dt * 4));
-    stage.covered = ready === films.length && p < 0.015;
+    stage.covered = !free || (ready === films.length && p < 0.015);
     place(now); feed();
     const view = stage.sea?.screens(), open = clamp((p - 0.33) / 0.5), leave = 1 - soft((p - 0.84) / 0.15);
     const line = mix(floorY, view ? view.horizon : floorY, soft((p - 0.03) / 0.42));
@@ -199,7 +211,7 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
       if (on) { last = performance.now(); raf = requestAnimationFrame(draw); } else { playAll(false); stage.covered = false; }
     },
     dispose: () => {
-      dead = true; on = false; stage.covered = false; cancelAnimationFrame(raf); ro.disconnect();
+      dead = true; on = false; if (begin === rise) { begin = null; opening.parts = () => []; } stage.covered = false; cancelAnimationFrame(raf); ro.disconnect();
       all.forEach((f) => { if (f.own) { f.own.pause(); f.own.removeAttribute('src'); f.own.load(); } gl.deleteTexture(f.ta); gl.deleteTexture(f.tb); });
     },
   };

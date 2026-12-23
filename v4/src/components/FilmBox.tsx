@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { filmSize } from '@/lib/smooth';
-import { ourFilms } from './Films';
+import { onYouTube, ourFilms } from './Films';
 
 const Ctx = createContext<(id: string) => void>(() => {});
 export const useFilmBox = () => useContext(Ctx);
@@ -18,7 +18,9 @@ export function FilmBox({ children }: { children: ReactNode }) {
       <dialog ref={box} className="filmbox" onClose={() => setId(null)} aria-label={film?.name}>
         {film && <>
           <div className="filmbox-bar"><strong>{film.name}</strong><button type="button" onClick={() => box.current!.close()}>Close</button></div>
-          <video src={`/film/${film.id}${size}.mp4`} poster={`/film/${film.id}.webp`} aria-label={film.alt} controls autoPlay playsInline />
+          {onYouTube[film.id] ? <iframe title={film.name} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+            src={`https://www.youtube-nocookie.com/embed/${onYouTube[film.id]}?autoplay=1&rel=0&playsinline=1&color=white`} />
+          : <video src={`/film/${film.id}${size}.mp4`} poster={`/film/${film.id}.webp`} aria-label={film.alt} controls autoPlay playsInline />}
         </>}
       </dialog>
     </Ctx.Provider>

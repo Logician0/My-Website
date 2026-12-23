@@ -4,6 +4,7 @@ import { Footer, Header, RouteEffects } from '@/components/Shell';
 import { TheatreProvider } from '@/components/Theatre';
 import { Voyage } from '@/components/Voyage';
 import { FilmBox } from '@/components/FilmBox';
+import { Opening } from '@/components/Opening';
 import { Home } from '@/pages/Home';
 import { AiAds, MetaAds } from '@/pages/Ads';
 import { Library } from '@/pages/Library';
@@ -17,6 +18,7 @@ export function App() {
   return (
     <TheatreProvider>
       <FilmBox>
+      <Opening />
       <Voyage />
       <RouteEffects />
       <a className="skip" href="#content">Skip to content</a>
