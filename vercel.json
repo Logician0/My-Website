@@ -1,10 +1,13 @@
 {
-  "framework": "vite",
+  "framework": null,
+  "installCommand": "npm ci --prefix v4",
+  "buildCommand": "npm run build --prefix v4",
+  "outputDirectory": "v4/dist",
   "cleanUrls": false,
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ],
   "headers": [
@@ -23,6 +26,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(film|cut|stills|wall|reel|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
     }

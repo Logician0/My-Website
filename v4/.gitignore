@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.ssr/
+.env
+.env.local
+.DS_Store
+motion/.work
+motion/films/4k

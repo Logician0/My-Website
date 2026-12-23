@@ -1,0 +1,26 @@
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { filmSize } from '@/lib/smooth';
+import { ourFilms } from './Films';
+
+const Ctx = createContext<(id: string) => void>(() => {});
+export const useFilmBox = () => useContext(Ctx);
+
+/** Plays one of our films over the whole window, with sound. */
+export function FilmBox({ children }: { children: ReactNode }) {
+  const [id, setId] = useState<string | null>(null);
+  const box = useRef<HTMLDialogElement>(null);
+  const film = ourFilms.find((f) => f.id === id);
+  const size = useMemo(() => (id ? filmSize() : ''), [id]);
+  useEffect(() => { if (id) box.current!.showModal(); }, [id]);
+  return (
+    <Ctx.Provider value={setId}>
+      {children}
+      <dialog ref={box} className="filmbox" onClose={() => setId(null)} aria-label={film?.name}>
+        {film && <>
+          <div className="filmbox-bar"><strong>{film.name}</strong><button type="button" onClick={() => box.current!.close()}>Close</button></div>
+          <video src={`/film/${film.id}${size}.mp4`} poster={`/film/${film.id}.webp`} aria-label={film.alt} controls autoPlay playsInline />
+        </>}
+      </dialog>
+    </Ctx.Provider>
+  );
+}
