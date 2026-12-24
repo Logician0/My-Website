@@ -110,7 +110,7 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
 
   const place = (now: number) => {
     const top = phone ? 70 : 74;
-    const h0 = phone ? H * 0.4 : Math.min(H * 0.47, W * 0.36), w0 = phone ? h0 * 0.58 : Math.min(h0 * 0.58, W * 0.155), g0 = phone ? 10 : W * 0.012;
+    const h0 = phone ? H * 0.4 : Math.min(H * 0.47, W * 0.36, H * 0.6 - 84), w0 = phone ? h0 * 0.58 : Math.min(h0 * 0.58, W * 0.155), g0 = phone ? 10 : W * 0.012;
     R = phone ? W * 1.5 : W * 0.74; D = phone ? W * 1.8 : W * 0.66;
     floorY = phone ? top + H * 0.5 : H * 0.6;
     eye = floorY - h0 * (phone ? 0.5 : 0.42);

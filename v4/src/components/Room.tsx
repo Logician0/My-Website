@@ -57,7 +57,7 @@ export function Room() {
         </ul>
         <div className="room-open">
           <p>We make AI and hybrid ads for brands, then run them on Meta to bring in leads and customers.</p>
-          <h1><span>Ads that <span className="perch">sell<img src="/cut/bird.webp" alt="" width={384} height={488} /></span></span></h1>
+          <h1><span>Ads that <span className="last">sel<span className="perch">l<img src="/cut/bird.webp" alt="" width={216} height={274} /></span></span></span></h1>
         </div>
         <span ref={chip} className={`room-chip${hot >= 0 ? ' is-on' : ''}`} aria-hidden="true"><b><PlayMark />Play</b></span>
       </div>
