@@ -47,10 +47,10 @@ export function Room() {
           onPointerMove={(e) => {
             if (e.pointerType !== 'mouse') return;
             const b = e.currentTarget.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-            view.current?.point(x / b.width * 2 - 1); over(x, y);
+            over(x, y);
             chip.current!.style.translate = `${x}px ${y}px`;
           }}
-          onPointerLeave={() => { setHot(-1); view.current?.hover(-1); view.current?.point(0); }}
+          onPointerLeave={() => { setHot(-1); view.current?.hover(-1); }}
           onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(), n = view.current?.hit(e.clientX - b.left, e.clientY - b.top) ?? -1; if (n >= 0) play(ourFilms[n].id); }} />
         <ul className="room-still">
           {ourFilms.map((f) => <li key={f.id}><button type="button" onClick={() => play(f.id)} aria-label={`Play ${f.name}`}><img src={`/film/${f.id}-tall.webp`} alt="" width={692} height={1152} /></button></li>)}

@@ -10,11 +10,11 @@ export const stage: { sea: Sea | null; covered: boolean; paused: boolean } = { s
 let begin: (() => void) | null = null, free = false;
 export const opening = { parts: (): number[] => [], start: () => { free = true; begin?.(); } };
 
-export interface Room { to(p: number): void; point(x: number): void; hit(x: number, y: number): number; hover(i: number): void; run(on: boolean): void; dispose(): void }
+export interface Room { to(p: number): void; hit(x: number, y: number): number; hover(i: number): void; run(on: boolean): void; dispose(): void }
 
-const PANEL_V = `attribute vec2 g;varying vec2 v;uniform float s,w,h,R,D,cx,floorY,eye,lift,flip,go;uniform vec2 view;uniform vec3 c0,c1,c2,c3;
+const PANEL_V = `attribute vec2 g;varying vec2 v;uniform float s,w,h,R,D,floorY,eye,lift,flip,go;uniform vec2 view;uniform vec3 c0,c1,c2,c3;
 void main(){v=g;float a=(s+(g.x-.5)*w)/R;float X=R*sin(a),Z=R*(1.-cos(a));float up=(1.-g.y)*h+3.+lift;float Y=floorY+(flip>.5?up:-up);
- float q=(D-Z)/D;float x=(X-cx)/q+cx,y=(Y-eye)/q+eye;vec3 room=vec3(x/view.x*2.*q,(1.-y/view.y*2.)*q,q);
+ float q=(D-Z)/D;float x=X/q,y=(Y-eye)/q+eye;vec3 room=vec3(x/view.x*2.*q,(1.-y/view.y*2.)*q,q);
  vec3 sea=mix(mix(c0,c1,g.x),mix(c2,c3,g.x),g.y);vec3 p=mix(room,sea,go);gl_Position=vec4(p.xy,0.,p.z);}`;
 const PANEL_F = `precision highp float;varying vec2 v;uniform sampler2D ta,tb;uniform float w,h,ra,rb,m,flip,zoom,show;
 vec2 fit(vec2 u,float r){float p=w/h;u-=.5;u*=p>r?vec2(1.,r/p):vec2(p/r,1.);return u/zoom+.5;}
@@ -99,8 +99,8 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
   });
 
   const pace = governor(0.6, () => size());
-  let W = 1, H = 1, on = false, raf = 0, last = 0, target = 0, p = 0, mx = 0, ex = 0, hot = -1;
-  let R = 1, D = 1, floorY = 0, eye = 0, cx = 0;
+  let W = 1, H = 1, on = false, raf = 0, last = 0, target = 0, p = 0, hot = -1;
+  let R = 1, D = 1, floorY = 0, eye = 0;
   const size = () => {
     W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight;
     const k = density(W, H, 2, 5.2e6) * pace.q;
@@ -117,17 +117,16 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
     let x = 0; const mid: number[] = [];
     all.forEach((f, i) => {
       f.big += ((hot === i && p < 0.02 ? 1 : 0) - f.big) * 0.12;
-      f.h = h0 * (1 + f.big * 0.05); f.w = w0 * (1 + f.big * 0.28);
+      f.h = h0; f.w = w0; // Pointing at a film zooms its picture, the cards never move
       x += f.w / 2; mid[i] = x; x += f.w / 2 + g0;
       f.go = soft((p - 0.03 - Math.abs(i - 2) * 0.03) / 0.42); // The middle film leaves first
     });
-    const centre = (mid[0] - all[0].w / 2 + mid[4] + all[4].w / 2) / 2, drift = phone ? Math.sin(now / 5200) * (w0 + g0) * 1.35 : 0;
+    const centre = (mid[0] - all[0].w / 2 + mid[4] + all[4].w / 2) / 2;
     all.forEach((f, i) => {
-      f.s = mid[i] - centre - drift;
+      f.s = mid[i] - centre;
       const t = begun ? (now - begun) / 1000 - 0.1 - Math.abs(i - 2) * 0.13 : 0;
       f.lift = -Math.pow(1 - clamp(t / 1.25), 4) * (h0 + 40);
     });
-    cx = ex * (phone ? 0 : 34);
   };
 
   // Borrowed players belong to the sea as soon as it is drawing
@@ -151,7 +150,6 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
     const dt = Math.min(0.05, (now - last) / 1000); pace.tick(now - last); last = now;
     if (stage.paused) { playAll(false); return; }
     p += (target - p) * (1 - Math.exp(-dt * 9)); if (Math.abs(target - p) < 1e-4) p = target;
-    ex += (mx - ex) * (1 - Math.exp(-dt * 4));
     stage.covered = !free || (ready === films.length && p < 0.015);
     place(now); feed();
     const view = stage.sea?.screens(), open = clamp((p - 0.33) / 0.5), leave = 1 - soft((p - 0.84) / 0.15);
@@ -167,7 +165,7 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
     gl.useProgram(panel.p);
     const one = (n: string, x: number) => gl.uniform1f(panel.u(n), x);
     gl.uniform2f(panel.u('view'), W, H); gl.uniform1i(panel.u('ta'), 0); gl.uniform1i(panel.u('tb'), 1);
-    one('R', R); one('D', D); one('floorY', floorY); one('eye', eye); one('cx', cx); one('ra', 692 / 1152); one('rb', view?.ratio ?? 1);
+    one('R', R); one('D', D); one('floorY', floorY); one('eye', eye); one('ra', 692 / 1152); one('rb', view?.ratio ?? 1);
     gl.enable(gl.SCISSOR_TEST);
     for (const flip of [1, 0]) for (const f of all) {
       const go = view ? f.go : 0, fade = flip ? 1 - soft(p / 0.3) : leave;
@@ -180,7 +178,7 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
       } else { one('w', f.w); one('h', f.h); }
       one('flip', flip); one('s', f.s); one('lift', f.lift); one('go', flip ? 0 : go);
       if (flip) { one('w', f.w); one('h', f.h); }
-      one('m', f.seenB >= 0 || upright() ? soft((go - 0.1) / 0.6) : 0); one('zoom', 1 + f.big * 0.05); one('show', fade);
+      one('m', f.seenB >= 0 || upright() ? soft((go - 0.1) / 0.6) : 0); one('zoom', 1 + f.big * 0.09); one('show', fade);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, upright() ? f.ta : f.tb); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, f.ta);
       // Films rise out of the floor, so nothing is drawn below it while they do.
       const k = canvas.height / H;
@@ -192,11 +190,10 @@ export function createRoom(canvas: HTMLCanvasElement, films: string[], onReady: 
 
   const project = (s: number, up: number) => {
     const an = s / R, q = (D - R * (1 - Math.cos(an))) / D;
-    return [(R * Math.sin(an) - cx) / q + cx + W / 2, (floorY - up - eye) / q + eye];
+    return [R * Math.sin(an) / q + W / 2, (floorY - up - eye) / q + eye];
   };
   return {
     to: (x) => { target = x; },
-    point: (x) => { mx = x; },
     hover: (i) => { hot = i; },
     hit: (x, y) => {
       for (const f of all) {
